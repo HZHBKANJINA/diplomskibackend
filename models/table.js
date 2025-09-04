@@ -8,7 +8,8 @@ const tableSchema=new mongoose.Schema({
     lose:Number,
     goals_scored:Number,
     goals_received:Number,
-    points:Number
+    points:Number,
+    goalDifference:Number
 });
 
 module.exports=mongoose.model('table',tableSchema,'tables')

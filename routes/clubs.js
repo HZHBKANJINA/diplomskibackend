@@ -30,6 +30,7 @@ router.post('/',async(req,res)=>{
     const club=new Club(req.body);
     try{
         const newClub=await club.save();
+        req.io.emit('addedClub',newClub);
         res.status(201).json(newClub);
     }catch(err){
         res.status(400).json({message:err.message});

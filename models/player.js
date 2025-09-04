@@ -1,10 +1,13 @@
 const mongoose=require('mongoose');
 
 const playerSchema=new mongoose.Schema({
-    first_name:String,
-    last_name:String,
-    picture:String,
-    birth_date:Date,
+    firstName:String,
+    lastName:String,
+    nickname:String,
+    image:String,
+    dressNumber:Number,
+    position:String,
+    birthDate:Date,
     village:String,
     club:{type:mongoose.Schema.Types.ObjectId,ref:'club'}
 });

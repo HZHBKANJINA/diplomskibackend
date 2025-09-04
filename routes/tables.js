@@ -6,16 +6,16 @@ const Table=require('../models/table');
 
 router.get('/',async(req,res)=>{
     try{
-        const tables=await Table.find();
+        const tables=await Table.find().populate({path:'club',select:'name'});
         res.json(tables);
     }catch(err){
-        res.status(500).json({message:err.message});
+        res.status(500).json({message:err.message}).populate({path:'club',select:'name'});
     }
 });
 
 router.get('/:id',async(req,res)=>{
     try{
-        const table=await Table.findById(req.params.id);
+        const table=await Table.findById(req.params.id).populate({path:'club',select:'name'});
         if(table){
             res.json(table);
         }else{
